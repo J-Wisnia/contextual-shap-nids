@@ -28,8 +28,6 @@ intrusion detection dataset.
 Repository Structure
 
 ├── README.md
-├── LICENSE
-├── CITATION.cff
 ├── requirements.txt
 │
 ├── data/

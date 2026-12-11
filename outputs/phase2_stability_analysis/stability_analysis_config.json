@@ -1,0 +1,28 @@
+{
+  "dataset": "NF-UNSW-NB15-v2.csv",
+  "reference_model": "C:\\Users\\szama\\OneDrive\\Documents\\.Schoo\\2026 Fall Term\\GRE 2\\models\\dedup_random_forest.joblib",
+  "phase1_sample": "C:\\Users\\szama\\OneDrive\\Documents\\.Schoo\\2026 Fall Term\\GRE 2\\outputs\\explanation_sample_manifest.csv",
+  "drop_fractions": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "replicates_per_fraction": 5,
+  "top_k": 5,
+  "secondary_top_k": 10,
+  "max_cases_per_outcome": 0,
+  "random_seed": 42,
+  "reference_train_fit_rows": 500000,
+  "perturbation_definition": "For each replicate, remove a stratified random fraction of the fixed 500k reference training-fit set, retrain the same RandomForest hyperparameters with the original RF random_state, and compare predictions and SHAP explanations on the fixed Phase-1 test cases.",
+  "stability_metrics": {
+    "prediction_same_as_reference": "Whether perturbed and reference classifiers predict the same class.",
+    "probability_abs_change": "Absolute change in attack probability.",
+    "top1_same": "Whether the largest absolute-SHAP feature is unchanged.",
+    "topk_jaccard": "Jaccard overlap of top-5 absolute-SHAP feature sets.",
+    "secondary_topk_jaccard": "Jaccard overlap of top-10 absolute-SHAP feature sets.",
+    "spearman_abs_shap_rank": "Spearman correlation between full absolute-SHAP feature rankings.",
+    "shap_cosine_similarity": "Cosine similarity of signed SHAP attribution vectors.",
+    "weighted_sign_agreement": "Fraction of reference absolute-SHAP magnitude whose sign is unchanged in the perturbed model.",
+    "topk_sign_agreement": "Fraction of reference top-5 features whose SHAP sign is unchanged."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "dataset": "NF-UNSW-NB15-v2.csv",
+  "random_seed": 42,
+  "per_outcome_target": 500,
+  "sample_counts": {
+    "TP": 500,
+    "TN": 500,
+    "FP": 500,
+    "FN": 38
+  },
+  "top_k": 10,
+  "context_temperature": 2.0,
+  "context_metric_definition": "Robust distance to benign/attack medians is scaled by class IQR (std fallback). context_attack_signal=tanh((d_benign-d_attack)/temperature). feature_context_agreement=sign(SHAP)*context_attack_signal. Case-level agreement is absolute-SHAP-weighted. This is a proposed study metric, not a probability or established external XAI metric."
+}

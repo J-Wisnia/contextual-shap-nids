@@ -1,0 +1,14 @@
+{
+  "n_phase1_cases": 1538,
+  "n_joined_cases": 1538,
+  "drop_fractions": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "interpretation_notes": [
+    "The stability sample is intentionally enriched with reference-model errors, so variant accuracy on this sample must not be reported as overall classifier accuracy.",
+    "Top-k sign agreement is constant at 1.0 in the current experiment and is therefore not useful as a discriminating result.",
+    "Contextual agreement/contradiction is a proposed study metric, not an established probability or external XAI score."
+  ]
+}

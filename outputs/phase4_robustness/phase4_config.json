@@ -1,0 +1,36 @@
+{
+  "input_file": "C:\\Users\\szama\\OneDrive\\Documents\\.Schoo\\2026 Fall Term\\GRE 2\\outputs\\combined_phase1_phase2_case_metrics.csv",
+  "output_directory": "C:\\Users\\szama\\OneDrive\\Documents\\.Schoo\\2026 Fall Term\\GRE 2\\outputs\\phase4_robustness",
+  "n_cases": 1538,
+  "context_metric": "context_contradiction_share",
+  "stability_metrics": [
+    "prediction_same_as_reference_mean",
+    "probability_abs_change_mean",
+    "topk_jaccard_mean",
+    "spearman_abs_shap_rank_mean",
+    "shap_cosine_similarity_mean",
+    "weighted_sign_agreement_mean"
+  ],
+  "analyses": {
+    "stratified_spearman": [
+      "all",
+      "correct",
+      "incorrect",
+      "TP",
+      "TN",
+      "FP",
+      "FN"
+    ],
+    "partial_spearman_controls": [
+      "prediction confidence",
+      "prediction confidence + model correctness",
+      "prediction confidence + model correctness + SHAP normalized entropy"
+    ]
+  },
+  "interpretation": "This robustness phase tests whether contextual contradiction remains associated with explanation instability after accounting for model confidence, correctness, and (secondarily) explanation diffuseness. Partial Spearman correlations are computed by rank-transforming variables, residualizing the ranked context and stability variables against the stated controls, and correlating the residuals.",
+  "cautions": [
+    "FN-specific estimates use only 38 reference false negatives.",
+    "Association does not imply that contextual contradiction causes instability.",
+    "The contextual contradiction measure is a proposed study metric."
+  ]
+}
